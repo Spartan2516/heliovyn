@@ -116,5 +116,3 @@ that light is conserved: seen from the sun, the patches add up to exactly the ar
 
 The sun is treated as a point, so shadows have hard edges. Clouds, reflected and scattered light, glass, frames,
 curtains and furniture shadows are not modelled. The results are hours of possible direct sun, not brightness.
-
-$$
