@@ -19,7 +19,9 @@ position on a grid. It does not learn or guess, and the same input always gives 
 
 ## The score
 
-$$\text{score} = 100 (0.90 S + 0.07 W + 0.03 N)$$
+```math
+\text{score} = 100 (0.90 S + 0.07 W + 0.03 N)
+```
 
 **$S$, sunlight.** With $E_\text{max}$ the most exposure any allowed position gets:
 

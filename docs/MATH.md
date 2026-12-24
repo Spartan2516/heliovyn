@@ -14,14 +14,18 @@ _Astronomical Algorithms_ (2nd ed., chapters 12, 22 and 25). They are also the b
    a short sine series in $M$, corrects for the elliptical orbit. The apparent longitude $\lambda$ is $L_0 + C$
    with small corrections for nutation and aberration.
 3. **Equator.** With the tilt of the Earth's axis $\varepsilon$, the declination is
-   $\delta = \arcsin(\sin\varepsilon \sin\lambda)$ and the right ascension is
-   $\alpha = \text{atan2}(\cos\varepsilon \sin\lambda, \cos\lambda)$.
+   $\delta = \arcsin(\sin(\varepsilon) \sin(\lambda))$ and the right ascension is
+   $\alpha = \text{atan2}(\cos(\varepsilon) \sin(\lambda), \cos(\lambda))$.
 4. **Observer.** The hour angle $H$ is the local sidereal time minus $\alpha$. At latitude $\varphi$, the
    elevation $e$ and the azimuth $A$, measured clockwise from north, are
 
-$$\sin e = \sin\varphi \sin\delta + \cos\varphi \cos\delta \cos H$$
+```math
+\sin(e) = \sin(\varphi) \sin(\delta) + \cos(\varphi) \cos(\delta) \cos(H)
+```
 
-$$A = 180^\circ + \text{atan2}(\sin H, \cos H \sin\varphi - \tan\delta \cos\varphi)$$
+```math
+A = 180^\circ + \text{atan2}(\sin(H), \cos(H) \sin(\varphi) - \tan(\delta) \cos(\varphi))
+```
 
 5. **Air.** Refraction lifts the sun by about half a degree at the horizon and almost nothing higher up. It is
    added with Sæmundsson's formula for average pressure and temperature.
@@ -45,7 +49,9 @@ crossing at all.
 The room has its own axes: $x$ to the right on the plan, $y$ down the plan and $z$ up from the floor. If the top
 wall faces compass direction $\beta$, the unit vector towards the sun is
 
-$$\mathbf{d} = \big(\cos e \sin(A-\beta), -\cos e \cos(A-\beta), \sin e\big)$$
+```math
+\mathbf{d} = \big(\cos(e) \sin(A-\beta), -\cos(e) \cos(A-\beta), \sin(e)\big)
+```
 
 This is the only place where the room's orientation enters. Everything after it happens in room coordinates
 ([`src/geometry/coords.ts`](../src/geometry/coords.ts)).
@@ -70,8 +76,10 @@ possible to solve the test once per window and moment. Let $n$ be a point's dist
 position along it. With $s$ and $r$ the sideways and upward movement of the ray per metre travelled towards the
 wall, the point is lit exactly when
 
-$$ \frac{z_\text{bottom}-h}{r} \le n \le \frac{z_\text{top}-h}{r} \quad\text{and}\quad
-u_\text{low} \le u + s n \le u_\text{high}$$
+```math
+\frac{z_\text{bottom}-h}{r} \le n \le \frac{z_\text{top}-h}{r} \quad\text{and}\quad
+u_\text{low} \le u + s n \le u_\text{high}
+```
 
 The limits already include the part hidden by the thickness of the wall. This is a parallelogram on the plan, and
 the same shape is drawn as the patch of light. A test compares this shortcut with the full three-dimensional ray
@@ -83,7 +91,9 @@ test in 60,000 random cases, and they always agree.
 equal steps. The sun is sampled in the middle of each step, and only while it is up. The exposure of a cell is
 the total length of the steps in which its centre is lit by at least one window:
 
-$$E(\mathbf{p}) = \sum_i \Delta t \cdot \mathbb{1}\big[\mathbf{p} \text{ is lit at } t_i\big]$$
+```math
+E(\mathbf{p}) = \sum_i \Delta t \cdot \mathbb{1}\big[\mathbf{p} \text{ is lit at } t_i\big]
+```
 
 | Detail   | Distance between points | Step       |
 | -------- | ----------------------- | ---------- |
@@ -106,4 +116,6 @@ that light is conserved: seen from the sun, the patches add up to exactly the ar
 
 The sun is treated as a point, so shadows have hard edges. Clouds, reflected and scattered light, glass, frames,
 curtains and furniture shadows are not modelled. The results are hours of possible direct sun, not brightness.
+
+$$
 $$
