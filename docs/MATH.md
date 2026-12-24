@@ -15,13 +15,13 @@ _Astronomical Algorithms_ (2nd ed., chapters 12, 22 and 25). They are also the b
    with small corrections for nutation and aberration.
 3. **Equator.** With the tilt of the Earth's axis $\varepsilon$, the declination is
    $\delta = \arcsin(\sin\varepsilon \sin\lambda)$ and the right ascension is
-   $\alpha = \operatorname{atan2}(\cos\varepsilon \sin\lambda, \cos\lambda)$.
+   $\alpha = \text{atan2}(\cos\varepsilon \sin\lambda, \cos\lambda)$.
 4. **Observer.** The hour angle $H$ is the local sidereal time minus $\alpha$. At latitude $\varphi$, the
    elevation $e$ and the azimuth $A$, measured clockwise from north, are
 
 $$\sin e = \sin\varphi \sin\delta + \cos\varphi \cos\delta \cos H$$
 
-$$A = 180^\circ + \operatorname{atan2}(\sin H,\ \cos H \sin\varphi - \tan\delta \cos\varphi)$$
+$$A = 180^\circ + \text{atan2}(\sin H, \cos H \sin\varphi - \tan\delta \cos\varphi)$$
 
 5. **Air.** Refraction lifts the sun by about half a degree at the horizon and almost nothing higher up. It is
    added with Sæmundsson's formula for average pressure and temperature.
@@ -45,7 +45,7 @@ crossing at all.
 The room has its own axes: $x$ to the right on the plan, $y$ down the plan and $z$ up from the floor. If the top
 wall faces compass direction $\beta$, the unit vector towards the sun is
 
-$$\mathbf{d} = \big(\cos e \sin(A-\beta),\ -\cos e \cos(A-\beta),\ \sin e\big)$$
+$$\mathbf{d} = \big(\cos e \sin(A-\beta), -\cos e \cos(A-\beta), \sin e\big)$$
 
 This is the only place where the room's orientation enters. Everything after it happens in room coordinates
 ([`src/geometry/coords.ts`](../src/geometry/coords.ts)).
@@ -53,7 +53,7 @@ This is the only place where the room's orientation enters. Everything after it 
 ## 4. Does light reach a point?
 
 Light travels in straight lines, so the question can be asked backwards. A point $\mathbf{p}$ is in direct sun
-when the ray $\mathbf{p} + t\,\mathbf{d}$ leaves the room through a window. For each window
+when the ray $\mathbf{p} + t \mathbf{d}$ leaves the room through a window. For each window
 ([`src/geometry/rays.ts`](../src/geometry/rays.ts)):
 
 1. If $\mathbf{d}\cdot\mathbf{n} \le 0$ for the wall's outward normal $\mathbf{n}$, the sun is behind that wall.
@@ -71,7 +71,7 @@ position along it. With $s$ and $r$ the sideways and upward movement of the ray 
 wall, the point is lit exactly when
 
 $$ \frac{z_\text{bottom}-h}{r} \le n \le \frac{z_\text{top}-h}{r} \quad\text{and}\quad
-u_\text{low} \le u + s\,n \le u_\text{high}$$
+u_\text{low} \le u + s n \le u_\text{high}$$
 
 The limits already include the part hidden by the thickness of the wall. This is a parallelogram on the plan, and
 the same shape is drawn as the patch of light. A test compares this shortcut with the full three-dimensional ray
