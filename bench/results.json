@@ -1,0 +1,515 @@
+{
+  "environment": {
+    "measuredOn": "2026-12-24",
+    "cpu": "Intel(R) Core(TM) Ultra 7 265F",
+    "logicalProcessors": 20,
+    "memoryGB": 16,
+    "os": "Windows 11 Home (10.0.26300)",
+    "runtime": "Node.js 26.15.1, V8 14.6.202.34-node.59"
+  },
+  "day": [
+    {
+      "room": "3 × 3 m",
+      "windows": 1,
+      "detail": "quick",
+      "points": 225,
+      "steps": 73,
+      "median": 0.08830000000000382,
+      "p95": 0.09540000000004056,
+      "runs": 2757
+    },
+    {
+      "room": "3 × 3 m",
+      "windows": 1,
+      "detail": "standard",
+      "points": 900,
+      "steps": 145,
+      "median": 0.26720000000000255,
+      "p95": 0.3040999999999485,
+      "runs": 909
+    },
+    {
+      "room": "3 × 3 m",
+      "windows": 1,
+      "detail": "fine",
+      "points": 3600,
+      "steps": 364,
+      "median": 1.8287000000000262,
+      "p95": 1.977500000000191,
+      "runs": 135
+    },
+    {
+      "room": "3 × 3 m",
+      "windows": 4,
+      "detail": "quick",
+      "points": 225,
+      "steps": 73,
+      "median": 0.12590000000000146,
+      "p95": 0.14650000000006003,
+      "runs": 1920
+    },
+    {
+      "room": "3 × 3 m",
+      "windows": 4,
+      "detail": "standard",
+      "points": 900,
+      "steps": 145,
+      "median": 0.5408999999999651,
+      "p95": 0.6824999999998909,
+      "runs": 446
+    },
+    {
+      "room": "3 × 3 m",
+      "windows": 4,
+      "detail": "fine",
+      "points": 3600,
+      "steps": 364,
+      "median": 4.274300000000039,
+      "p95": 4.505300000000261,
+      "runs": 59
+    },
+    {
+      "room": "3 × 3 m",
+      "windows": 12,
+      "detail": "quick",
+      "points": 225,
+      "steps": 73,
+      "median": 0.21520000000009532,
+      "p95": 0.26359999999976935,
+      "runs": 1128
+    },
+    {
+      "room": "3 × 3 m",
+      "windows": 12,
+      "detail": "standard",
+      "points": 900,
+      "steps": 145,
+      "median": 1.1243999999996959,
+      "p95": 1.2152999999998428,
+      "runs": 220
+    },
+    {
+      "room": "3 × 3 m",
+      "windows": 12,
+      "detail": "fine",
+      "points": 3600,
+      "steps": 364,
+      "median": 9.91190000000006,
+      "p95": 10.141599999999926,
+      "runs": 26
+    },
+    {
+      "room": "5 × 4 m",
+      "windows": 1,
+      "detail": "quick",
+      "points": 500,
+      "steps": 73,
+      "median": 0.09259999999994761,
+      "p95": 0.12089999999989232,
+      "runs": 2473
+    },
+    {
+      "room": "5 × 4 m",
+      "windows": 1,
+      "detail": "standard",
+      "points": 2000,
+      "steps": 145,
+      "median": 0.4432999999999083,
+      "p95": 0.48430000000007567,
+      "runs": 555
+    },
+    {
+      "room": "5 × 4 m",
+      "windows": 1,
+      "detail": "fine",
+      "points": 8000,
+      "steps": 364,
+      "median": 3.2070999999996275,
+      "p95": 3.4179999999996653,
+      "runs": 78
+    },
+    {
+      "room": "5 × 4 m",
+      "windows": 4,
+      "detail": "quick",
+      "points": 500,
+      "steps": 73,
+      "median": 0.18029999999998836,
+      "p95": 0.19680000000062137,
+      "runs": 1367
+    },
+    {
+      "room": "5 × 4 m",
+      "windows": 4,
+      "detail": "standard",
+      "points": 2000,
+      "steps": 145,
+      "median": 0.9844000000002779,
+      "p95": 1.1325999999999112,
+      "runs": 251
+    },
+    {
+      "room": "5 × 4 m",
+      "windows": 4,
+      "detail": "fine",
+      "points": 8000,
+      "steps": 364,
+      "median": 8.056900000000496,
+      "p95": 8.396699999999328,
+      "runs": 32
+    },
+    {
+      "room": "5 × 4 m",
+      "windows": 12,
+      "detail": "quick",
+      "points": 500,
+      "steps": 73,
+      "median": 0.3874000000005253,
+      "p95": 0.43260000000009313,
+      "runs": 633
+    },
+    {
+      "room": "5 × 4 m",
+      "windows": 12,
+      "detail": "standard",
+      "points": 2000,
+      "steps": 145,
+      "median": 2.439400000000205,
+      "p95": 2.6374000000005253,
+      "runs": 103
+    },
+    {
+      "room": "5 × 4 m",
+      "windows": 12,
+      "detail": "fine",
+      "points": 8000,
+      "steps": 364,
+      "median": 21.504300000000512,
+      "p95": 22.215400000000045,
+      "runs": 12
+    },
+    {
+      "room": "10 × 8 m",
+      "windows": 1,
+      "detail": "quick",
+      "points": 2000,
+      "steps": 73,
+      "median": 0.21960000000035507,
+      "p95": 0.2514000000001033,
+      "runs": 1112
+    },
+    {
+      "room": "10 × 8 m",
+      "windows": 1,
+      "detail": "standard",
+      "points": 8000,
+      "steps": 145,
+      "median": 1.1941999999999098,
+      "p95": 1.2637999999988097,
+      "runs": 218
+    },
+    {
+      "room": "10 × 8 m",
+      "windows": 1,
+      "detail": "fine",
+      "points": 32000,
+      "steps": 364,
+      "median": 10.288700000000972,
+      "p95": 10.5041999999994,
+      "runs": 25
+    },
+    {
+      "room": "10 × 8 m",
+      "windows": 4,
+      "detail": "quick",
+      "points": 2000,
+      "steps": 73,
+      "median": 0.45199999999931606,
+      "p95": 0.48989999999866995,
+      "runs": 546
+    },
+    {
+      "room": "10 × 8 m",
+      "windows": 4,
+      "detail": "standard",
+      "points": 8000,
+      "steps": 145,
+      "median": 2.9306999999989785,
+      "p95": 3.190599999999904,
+      "runs": 84
+    },
+    {
+      "room": "10 × 8 m",
+      "windows": 4,
+      "detail": "fine",
+      "points": 32000,
+      "steps": 364,
+      "median": 25.96360000000095,
+      "p95": 26.723400000000765,
+      "runs": 10
+    },
+    {
+      "room": "10 × 8 m",
+      "windows": 12,
+      "detail": "quick",
+      "points": 2000,
+      "steps": 73,
+      "median": 1.1700999999993655,
+      "p95": 1.2609000000011292,
+      "runs": 214
+    },
+    {
+      "room": "10 × 8 m",
+      "windows": 12,
+      "detail": "standard",
+      "points": 8000,
+      "steps": 145,
+      "median": 8.169299999999566,
+      "p95": 8.47150000000147,
+      "runs": 31
+    },
+    {
+      "room": "10 × 8 m",
+      "windows": 12,
+      "detail": "fine",
+      "points": 32000,
+      "steps": 364,
+      "median": 76.3107,
+      "p95": 78.26500000000124,
+      "runs": 9
+    },
+    {
+      "room": "20 × 20 m",
+      "windows": 1,
+      "detail": "quick",
+      "points": 10000,
+      "steps": 73,
+      "median": 0.7387999999991735,
+      "p95": 0.7899999999990541,
+      "runs": 343
+    },
+    {
+      "room": "20 × 20 m",
+      "windows": 1,
+      "detail": "standard",
+      "points": 40000,
+      "steps": 145,
+      "median": 4.930000000000291,
+      "p95": 5.212300000001051,
+      "runs": 51
+    },
+    {
+      "room": "20 × 20 m",
+      "windows": 1,
+      "detail": "fine",
+      "points": 160000,
+      "steps": 364,
+      "median": 46.53520000000026,
+      "p95": 47.96490000000085,
+      "runs": 9
+    },
+    {
+      "room": "20 × 20 m",
+      "windows": 4,
+      "detail": "quick",
+      "points": 10000,
+      "steps": 73,
+      "median": 1.6918000000005122,
+      "p95": 1.7755999999990308,
+      "runs": 146
+    },
+    {
+      "room": "20 × 20 m",
+      "windows": 4,
+      "detail": "standard",
+      "points": 40000,
+      "steps": 145,
+      "median": 12.041900000000169,
+      "p95": 12.288800000000265,
+      "runs": 22
+    },
+    {
+      "room": "20 × 20 m",
+      "windows": 4,
+      "detail": "fine",
+      "points": 160000,
+      "steps": 364,
+      "median": 115.23940000000039,
+      "p95": 117.89010000000053,
+      "runs": 9
+    },
+    {
+      "room": "20 × 20 m",
+      "windows": 12,
+      "detail": "quick",
+      "points": 10000,
+      "steps": 73,
+      "median": 4.777799999999843,
+      "p95": 4.95470000000023,
+      "runs": 57
+    },
+    {
+      "room": "20 × 20 m",
+      "windows": 12,
+      "detail": "standard",
+      "points": 40000,
+      "steps": 145,
+      "median": 35.28410000000076,
+      "p95": 35.95480000000134,
+      "runs": 9
+    },
+    {
+      "room": "20 × 20 m",
+      "windows": 12,
+      "detail": "fine",
+      "points": 160000,
+      "steps": 364,
+      "median": 344.2243000000017,
+      "p95": 348.2557000000015,
+      "runs": 9
+    }
+  ],
+  "place": [
+    {
+      "room": "3 × 3 m",
+      "detail": "quick",
+      "positions": 234,
+      "median": 0.23859999999694992,
+      "p95": 0.38910000000032596,
+      "runs": 980
+    },
+    {
+      "room": "3 × 3 m",
+      "detail": "standard",
+      "positions": 816,
+      "median": 0.7371999999995751,
+      "p95": 0.9578000000001339,
+      "runs": 325
+    },
+    {
+      "room": "3 × 3 m",
+      "detail": "fine",
+      "positions": 3102,
+      "median": 3.9271000000007916,
+      "p95": 4.480499999997846,
+      "runs": 64
+    },
+    {
+      "room": "5 × 4 m",
+      "detail": "quick",
+      "positions": 664,
+      "median": 0.34659999999712454,
+      "p95": 0.4372000000003027,
+      "runs": 699
+    },
+    {
+      "room": "5 × 4 m",
+      "detail": "standard",
+      "positions": 2446,
+      "median": 1.318199999997887,
+      "p95": 1.749100000000908,
+      "runs": 180
+    },
+    {
+      "room": "5 × 4 m",
+      "detail": "fine",
+      "positions": 9502,
+      "median": 8.072299999999814,
+      "p95": 8.417900000000373,
+      "runs": 32
+    },
+    {
+      "room": "10 × 8 m",
+      "detail": "quick",
+      "positions": 3304,
+      "median": 1.0833999999995285,
+      "p95": 1.4507999999987078,
+      "runs": 222
+    },
+    {
+      "room": "10 × 8 m",
+      "detail": "standard",
+      "positions": 12736,
+      "median": 5.369099999999889,
+      "p95": 5.888600000002043,
+      "runs": 46
+    },
+    {
+      "room": "10 × 8 m",
+      "detail": "fine",
+      "positions": 50302,
+      "median": 31.3734000000004,
+      "p95": 42.67870000000039,
+      "runs": 9
+    },
+    {
+      "room": "20 × 20 m",
+      "detail": "quick",
+      "positions": 18424,
+      "median": 6.605899999998655,
+      "p95": 7.877100000001519,
+      "runs": 38
+    },
+    {
+      "room": "20 × 20 m",
+      "detail": "standard",
+      "positions": 72556,
+      "median": 31.677999999999884,
+      "p95": 40.56590000000142,
+      "runs": 9
+    },
+    {
+      "room": "20 × 20 m",
+      "detail": "fine",
+      "positions": 288702,
+      "median": 177.5565999999999,
+      "p95": 211.31299999999828,
+      "runs": 9
+    }
+  ],
+  "other": [
+    {
+      "task": "One spot, one day, minute by minute",
+      "windows": 1,
+      "median": 0.42410000000018044,
+      "p95": 0.4514999999992142,
+      "runs": 624
+    },
+    {
+      "task": "One spot, every day of a year",
+      "windows": 1,
+      "median": 19.50379999999859,
+      "p95": 21.18279999999868,
+      "runs": 13
+    },
+    {
+      "task": "One spot, one day, minute by minute",
+      "windows": 4,
+      "median": 0.4646000000029744,
+      "p95": 0.5372999999999593,
+      "runs": 554
+    },
+    {
+      "task": "One spot, every day of a year",
+      "windows": 4,
+      "median": 20.772799999998824,
+      "p95": 21.18080000000191,
+      "runs": 13
+    },
+    {
+      "task": "One spot, one day, minute by minute",
+      "windows": 12,
+      "median": 0.6067000000002736,
+      "p95": 0.8254000000015367,
+      "runs": 404
+    },
+    {
+      "task": "One spot, every day of a year",
+      "windows": 12,
+      "median": 24.582699999999022,
+      "p95": 27.636399999999412,
+      "runs": 11
+    }
+  ],
+  "sunPositionMicroseconds": 0.24284000000006928
+}

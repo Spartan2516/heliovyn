@@ -1,0 +1,26 @@
+name: Something is not working
+description: Report a problem with Heliovyn
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Reports are public. An exported room file contains your room's location, so replace it with a nearby city before attaching one.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: room
+    attributes:
+      label: Room and date, if the sunlight looks wrong
+      description: City, the direction the top wall faces, window size and sill height, date and time.
+  - type: input
+    id: device
+    attributes:
+      label: Device and browser
+      placeholder: Pixel 8, Chrome
+    validations:
+      required: true

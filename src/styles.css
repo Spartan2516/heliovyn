@@ -1,0 +1,937 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Hanken Grotesk Variable', system-ui, sans-serif;
+  --font-display: 'Jost Variable', 'Hanken Grotesk Variable', system-ui, sans-serif;
+  --color-paper: #faf7f0;
+  --color-card: #fffdf8;
+  --color-ink: #2b2a27;
+  --color-soft: #635f56;
+  --color-line: #dcd5c6;
+  --color-wall: #3b3935;
+  --color-gold: #f2b632;
+  --color-amber: #8a5800;
+  --color-wash: #f3ecdc;
+  --color-alarm: #a3301c;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-paper font-sans text-[15px] leading-normal text-ink;
+    font-feature-settings: 'tnum';
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-display font-medium;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-amber);
+    outline-offset: 2px;
+  }
+  button {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: default;
+  }
+}
+
+@layer components {
+  .skip {
+    @apply absolute -top-20 left-3 z-50 rounded bg-ink px-4 py-2 text-paper focus:top-3;
+  }
+
+  /* ---- Top bar ---- */
+  .top {
+    @apply flex h-16 items-center gap-8 px-6;
+  }
+  .brand {
+    @apply flex items-center gap-2.5 font-display text-[22px] tracking-tight;
+  }
+  .top nav {
+    @apply flex h-full gap-1 overflow-x-auto;
+    scrollbar-width: none;
+  }
+  .top nav a {
+    @apply relative flex items-center px-3 whitespace-nowrap text-soft hover:text-ink;
+  }
+  .top nav a[aria-current] {
+    @apply text-ink;
+  }
+  .top nav a[aria-current]::after {
+    @apply absolute inset-x-3 bottom-3 h-[3px] rounded-full bg-gold;
+    content: '';
+  }
+  .top nav a:focus-visible {
+    outline-offset: -4px;
+  }
+  .top-end {
+    @apply ml-auto flex items-center gap-2;
+  }
+  .room-button {
+    @apply flex max-w-64 items-center gap-1.5 rounded-md border border-line bg-card px-3 py-1.5 hover:border-soft;
+  }
+  .room-button > span:not(.sr-only) {
+    @apply truncate;
+  }
+  .help {
+    @apply rounded-md px-3 py-1.5 text-soft hover:text-ink;
+  }
+  .banner {
+    @apply bg-wash px-6 py-2;
+  }
+
+  /* ---- Studio ---- */
+  .studio {
+    @apply grid outline-none;
+    grid-template-columns: minmax(0, 1fr) 372px;
+    height: calc(100dvh - 4rem);
+  }
+  .stage {
+    @apply relative flex min-h-0 min-w-0 flex-col;
+  }
+  .stage-bar {
+    @apply absolute top-1 left-4 z-10 flex items-center;
+  }
+  .saved {
+    @apply ml-2 text-sm text-soft;
+  }
+  .stage-status {
+    @apply absolute inset-x-0 bottom-36 z-10 mx-auto w-fit;
+  }
+  .panel {
+    @apply overflow-y-auto border-l border-line bg-card px-6 pb-10;
+  }
+  .panel section {
+    @apply border-b border-line py-5;
+  }
+  .panel section:last-of-type {
+    @apply border-b-0;
+  }
+  .panel h2 {
+    @apply mb-3 text-[19px] leading-tight;
+  }
+  .panel section > header {
+    @apply mb-2 flex items-center justify-between;
+  }
+  .panel section > header h2 {
+    @apply mb-0;
+  }
+
+  .plan-area {
+    @apply flex min-h-0 flex-1 flex-col;
+  }
+  .plan {
+    @apply relative min-h-0 flex-1 overflow-hidden;
+  }
+  .plan > canvas,
+  .plan > svg {
+    @apply absolute inset-0 h-full w-full;
+  }
+  .plan > svg {
+    touch-action: none;
+    cursor: grab;
+    user-select: none;
+  }
+  .plan > svg:active {
+    cursor: grabbing;
+  }
+  .plan > .view-3d {
+    touch-action: pan-y;
+    cursor: ew-resize;
+  }
+  .plan > .view-3d:focus-visible {
+    outline-offset: -4px;
+  }
+  .view-hint {
+    @apply pointer-events-none absolute inset-x-0 bottom-2 text-center text-sm text-soft;
+  }
+  .plan-tools {
+    @apply flex min-h-11 flex-wrap items-center justify-end gap-2 py-1 pr-4 pl-80;
+  }
+  .tool-group {
+    @apply flex;
+  }
+  .plan text {
+    @apply pointer-events-none fill-ink font-sans text-[13px];
+    text-anchor: middle;
+    dominant-baseline: central;
+  }
+  .wall {
+    @apply fill-wall;
+  }
+  .compass text {
+    @apply fill-soft font-display text-[14px];
+  }
+  .compass .north {
+    @apply fill-ink text-[16px] font-semibold;
+  }
+  .day-path {
+    fill: none;
+    stroke: var(--color-gold);
+    stroke-width: 2;
+    stroke-dasharray: 1 6;
+    stroke-linecap: round;
+  }
+  .sun-dot {
+    fill: var(--color-gold);
+    stroke: #fffdf8;
+    stroke-width: 2.5;
+    filter: drop-shadow(0 0 6px rgb(242 182 50 / 0.7));
+  }
+  .sun-dot.sun-down {
+    fill: #8b8f98;
+    filter: none;
+  }
+  .dimensions path {
+    fill: none;
+    stroke: #a29c8e;
+  }
+  .plan .dimensions text {
+    @apply fill-soft;
+    paint-order: stroke;
+    stroke: var(--color-paper);
+    stroke-width: 10px;
+  }
+  .hit {
+    fill: transparent;
+    stroke: none;
+  }
+  .item,
+  .spot {
+    cursor: move;
+    outline: none;
+  }
+  .furniture .body {
+    fill: rgb(255 253 248 / 0.86);
+    stroke: var(--color-wall);
+    stroke-width: 1.25;
+  }
+  .glyph {
+    fill: none;
+    stroke: #a39c8c;
+    stroke-width: 1;
+  }
+  .plan .furniture text,
+  .plan .zone text {
+    paint-order: stroke;
+    stroke: rgb(255 253 248 / 0.92);
+    stroke-width: 4px;
+    stroke-linejoin: round;
+  }
+  .furniture.selected .body,
+  .zone.selected > rect {
+    stroke: var(--color-amber);
+    stroke-width: 2.5;
+  }
+  .item:focus-visible > rect:not(.hit),
+  .spot:focus-visible .spot-ring {
+    stroke: var(--color-amber);
+    stroke-width: 3.5;
+  }
+  .hatch-ground {
+    fill: rgb(250 247 240 / 0.6);
+  }
+  .hatch-line {
+    stroke: #8d8778;
+    stroke-width: 1.5;
+  }
+  .zone > rect {
+    stroke: #8d8778;
+    stroke-dasharray: 4 3;
+  }
+  .glass {
+    fill: #fff6dc;
+    stroke: var(--color-wall);
+    stroke-width: 1.25;
+  }
+  .window.selected .glass {
+    fill: var(--color-gold);
+  }
+  .pane {
+    stroke: var(--color-wall);
+  }
+  .handle {
+    cursor: nwse-resize;
+  }
+  .handle circle:last-child {
+    fill: #fffdf8;
+    stroke: var(--color-amber);
+    stroke-width: 2.5;
+  }
+  .guide {
+    stroke: var(--color-amber);
+    stroke-dasharray: 5 4;
+    pointer-events: none;
+  }
+  .spot-ring {
+    fill: rgb(255 253 248 / 0.5);
+    stroke: var(--color-ink);
+    stroke-width: 2;
+  }
+  .spot-dot {
+    fill: var(--color-ink);
+  }
+  .place {
+    cursor: pointer;
+  }
+  .place rect {
+    fill: rgb(255 253 248 / 0.25);
+    stroke: #fffdf8;
+    stroke-width: 2;
+    stroke-dasharray: 5 4;
+  }
+  .place circle {
+    fill: #fffdf8;
+    stroke: var(--color-ink);
+  }
+  .place.active rect {
+    fill: rgb(255 253 248 / 0.5);
+    stroke: var(--color-ink);
+    stroke-width: 3;
+    stroke-dasharray: none;
+  }
+  .place.active circle {
+    fill: var(--color-gold);
+  }
+  .plan .place text {
+    @apply font-semibold;
+  }
+  .reading {
+    @apply pointer-events-none absolute top-0 left-0 rounded bg-ink px-2 py-1 text-sm whitespace-nowrap text-paper;
+  }
+
+  /* ---- Time ---- */
+  .time {
+    @apply flex h-36 shrink-0 items-center gap-5 px-6 pb-3;
+  }
+  .time-now {
+    @apply flex w-44 shrink-0 items-center gap-3;
+  }
+  .time-now p {
+    @apply flex flex-col leading-tight;
+  }
+  .time-now strong {
+    @apply font-display text-[22px] font-medium;
+  }
+  .time-now span {
+    @apply text-sm text-soft;
+  }
+  .play {
+    @apply grid size-11 shrink-0 place-items-center rounded-full bg-ink text-paper hover:bg-wall disabled:opacity-40;
+  }
+  .time-legend {
+    @apply mx-auto w-full max-w-md;
+  }
+  .sun-track {
+    @apply min-w-0 flex-1 rounded;
+    cursor: ew-resize;
+    touch-action: pan-y;
+    user-select: none;
+  }
+  .sun-track svg {
+    @apply block;
+  }
+  .sun-track text {
+    @apply fill-soft text-[12px];
+  }
+  .sky {
+    fill: #fbeec9;
+  }
+  .sun-path {
+    fill: none;
+    stroke: var(--color-gold);
+    stroke-width: 2;
+  }
+  .sun-path-below {
+    fill: none;
+    stroke: #c9c1b0;
+    stroke-dasharray: 2 4;
+  }
+  .ground,
+  .tick {
+    stroke: #a29c8e;
+  }
+  .lit {
+    fill: #c98a00;
+  }
+  .now {
+    stroke: var(--color-ink);
+    stroke-width: 1.25;
+  }
+
+  /* ---- Controls ---- */
+  .button {
+    @apply inline-flex min-h-9 items-center justify-center gap-1.5 rounded-md px-3 py-1.5 font-medium whitespace-nowrap disabled:opacity-50;
+  }
+  .button-solid {
+    @apply bg-ink text-paper enabled:hover:bg-wall;
+  }
+  .button-line {
+    @apply border border-line bg-card enabled:hover:border-soft;
+  }
+  .button-quiet {
+    @apply px-2 text-amber enabled:hover:bg-wash;
+  }
+  .icon-button {
+    @apply grid size-9 place-items-center rounded-md text-ink enabled:hover:bg-wash disabled:opacity-35 aria-pressed:text-amber;
+  }
+  .icon-button[aria-pressed='true'] {
+    @apply bg-wash;
+  }
+  .link {
+    @apply text-amber underline underline-offset-2 hover:text-ink;
+  }
+  .field {
+    @apply mb-3 min-w-0;
+  }
+  .field > label,
+  .field > .label {
+    @apply mb-1 block text-sm text-soft;
+  }
+  .field input,
+  .field select {
+    @apply h-10 w-full min-w-0 rounded-md border border-line bg-paper px-2.5 hover:border-soft;
+  }
+  .field input[aria-invalid] {
+    @apply border-alarm;
+  }
+  .field-hint {
+    @apply mt-1 text-sm text-soft;
+  }
+  .field-error {
+    @apply mt-1 text-sm text-alarm;
+  }
+  .fields-2 {
+    @apply grid grid-cols-2 gap-3;
+  }
+  .fields-3 {
+    @apply grid grid-cols-3 gap-3;
+  }
+  .fields-date {
+    @apply grid grid-cols-[1fr_auto] items-end gap-2;
+  }
+  .fields-date > .button {
+    @apply mb-3 h-10;
+  }
+  .row {
+    @apply flex flex-wrap items-center gap-2;
+  }
+  .chips {
+    @apply mb-3 flex flex-wrap gap-1.5;
+  }
+  .chips button {
+    @apply min-h-8 rounded-full border border-line px-3 py-1 text-sm hover:border-soft;
+  }
+  .chips button[aria-pressed='true'] {
+    @apply border-ink bg-ink text-paper;
+  }
+  .segmented {
+    @apply inline-flex rounded-md border border-line bg-card p-0.5;
+  }
+  .segmented label {
+    @apply relative cursor-pointer;
+  }
+  .segmented input {
+    @apply absolute inset-0 h-full w-full cursor-pointer opacity-0;
+  }
+  .segmented span {
+    @apply block rounded-[5px] px-3 py-1 text-sm whitespace-nowrap;
+  }
+  .segmented input:checked + span {
+    @apply bg-ink text-paper;
+  }
+  .segmented input:focus-visible + span {
+    outline: 2px solid var(--color-amber);
+    outline-offset: 2px;
+  }
+  .check {
+    @apply mb-1 flex min-h-9 cursor-pointer items-center gap-2.5;
+  }
+  .check input {
+    @apply size-[18px] shrink-0;
+    accent-color: var(--color-ink);
+  }
+  .empty {
+    @apply text-soft;
+  }
+  .notice {
+    @apply mt-2 rounded-md bg-wash px-3 py-2;
+  }
+  .caveat {
+    @apply pt-4 text-sm text-soft;
+  }
+  .status {
+    @apply flex items-center gap-3 rounded-md border border-line bg-card px-3 py-2 text-sm;
+  }
+  .status-late {
+    animation: appear 0.15s 0.25s both;
+  }
+  .status progress {
+    @apply h-1.5 w-28 overflow-hidden rounded-full;
+    accent-color: var(--color-gold);
+  }
+  .key {
+    @apply flex flex-wrap items-center gap-x-4 gap-y-1;
+  }
+  .key i {
+    @apply mr-1 inline-block size-3 rounded-sm border border-black/10 align-[-1px];
+  }
+
+  /* ---- Panels ---- */
+  .direction {
+    @apply grid grid-cols-[132px_1fr] items-center gap-4;
+  }
+  .dial {
+    @apply w-full rounded-full;
+    touch-action: none;
+    cursor: pointer;
+  }
+  .dial text {
+    @apply fill-soft font-display text-[11px];
+    text-anchor: middle;
+    dominant-baseline: central;
+  }
+  .dial-face {
+    fill: var(--color-paper);
+    stroke: var(--color-line);
+  }
+  .dial-room {
+    fill: var(--color-wash);
+    stroke: #a29c8e;
+  }
+  .dial-wall {
+    stroke: var(--color-ink);
+    stroke-width: 4;
+  }
+  .dial-hand {
+    stroke: var(--color-ink);
+  }
+  .dial-knob {
+    fill: var(--color-gold);
+    stroke: var(--color-ink);
+  }
+  .entry {
+    @apply border-t border-line first-of-type:border-t-0;
+  }
+  .entry > button {
+    @apply flex min-h-11 w-full items-center gap-2 text-left;
+  }
+  .entry > button > span {
+    @apply truncate;
+  }
+  .entry small {
+    @apply ml-auto shrink-0 text-sm text-soft;
+  }
+  .entry svg {
+    @apply shrink-0 text-soft;
+  }
+  .entry.open > button {
+    @apply font-medium;
+  }
+  .entry.open > button > svg {
+    transform: rotate(180deg);
+  }
+  .list-fields {
+    @apply pb-4;
+  }
+  .add-select {
+    @apply relative flex min-h-9 items-center gap-1.5 rounded-md px-2 font-medium text-amber hover:bg-wash;
+  }
+  .add-select select {
+    @apply absolute inset-0 w-full cursor-pointer opacity-0;
+  }
+  .add-select:has(:focus-visible) {
+    outline: 2px solid var(--color-amber);
+  }
+  .big {
+    @apply font-display text-[32px] leading-tight;
+  }
+  .facts {
+    @apply grid grid-cols-3 gap-3;
+  }
+  .facts dt,
+  .figures dt {
+    @apply text-sm text-soft;
+  }
+  .figures > div {
+    @apply flex items-baseline justify-between gap-3 border-t border-line py-1.5 first:border-t-0;
+  }
+  .figures dd {
+    @apply text-right;
+  }
+  .hours {
+    @apply mb-2 grid grid-cols-[1fr_1fr_auto] items-center gap-2;
+  }
+  .places {
+    @apply mb-3;
+  }
+  .places > li {
+    @apply border-t border-line first:border-t-0;
+  }
+  .places > li > button {
+    @apply flex min-h-12 w-full items-center gap-3 text-left;
+  }
+  .places small {
+    @apply ml-auto text-sm whitespace-nowrap text-soft;
+  }
+  .rank {
+    @apply grid size-7 shrink-0 place-items-center rounded-full border border-line text-sm font-semibold;
+  }
+  .active .rank {
+    @apply border-ink bg-gold;
+  }
+  .active > button {
+    @apply font-medium;
+  }
+  .place-detail {
+    @apply pb-4 pl-10;
+  }
+  .place-detail ul {
+    @apply mb-3 text-soft;
+  }
+  .current {
+    @apply mb-2 rounded-md bg-wash px-3 py-2;
+  }
+
+  /* ---- Legend ---- */
+  .legend {
+    @apply text-sm text-soft;
+  }
+  .legend-bar {
+    @apply mt-1.5 mb-1 h-3 rounded-sm;
+  }
+  .legend-ends {
+    @apply flex justify-between;
+  }
+
+  /* ---- Pages ---- */
+  .page {
+    @apply mx-auto max-w-[1240px] px-6 pt-6 pb-20;
+  }
+  main {
+    @apply outline-none;
+  }
+  .page-head {
+    @apply mb-6 flex flex-wrap items-start justify-between gap-x-12 gap-y-4;
+  }
+  .page h1 {
+    @apply mb-1 text-[34px] leading-tight;
+  }
+  .page h2 {
+    @apply text-[21px];
+  }
+  .page-head p {
+    @apply max-w-prose text-soft;
+  }
+  .page-controls {
+    @apply flex flex-wrap gap-x-8;
+  }
+  .season-grid {
+    @apply mt-4 mb-6 grid grid-cols-4 gap-7;
+  }
+  .season-grid h2 {
+    @apply mb-2;
+  }
+  .season-grid h2 small {
+    @apply ml-1 font-sans text-sm text-soft;
+  }
+  .season-grid .figures {
+    @apply mt-3;
+  }
+  .page .legend {
+    @apply max-w-sm;
+  }
+  .season-note {
+    @apply mt-4 max-w-prose text-soft;
+  }
+  .wide {
+    @apply mt-12;
+  }
+  .wide h2 {
+    @apply mb-4;
+  }
+  .mini-plan {
+    @apply relative bg-wall;
+  }
+  .mini-plan canvas {
+    @apply absolute;
+  }
+  .mini-plan svg {
+    @apply absolute inset-0 h-full w-full;
+  }
+  .mini-window {
+    fill: #fff6dc;
+  }
+  .mini-item {
+    fill: rgb(255 253 248 / 0.45);
+    stroke: rgb(43 42 39 / 0.75);
+    stroke-width: 0.025;
+  }
+  .mini-mark {
+    fill: rgb(255 253 248 / 0.7);
+    stroke: var(--color-gold);
+    stroke-width: 0.08;
+  }
+  .mini-spot {
+    fill: #fffdf8;
+    stroke: var(--color-ink);
+    stroke-width: 0.04;
+  }
+  .season-line {
+    @apply grid grid-cols-[72px_1fr_96px] items-center gap-4 py-1.5;
+  }
+  .season-line > div {
+    @apply relative h-5 rounded-sm bg-wash;
+  }
+  .season-line i {
+    @apply absolute inset-y-0 rounded-sm;
+    background: #e0a013;
+  }
+  .season-line > span:last-child {
+    @apply text-right;
+  }
+  .season-axis > div {
+    @apply bg-transparent text-sm text-soft;
+  }
+  .season-axis div span {
+    @apply absolute;
+  }
+  .year-plot {
+    @apply grid grid-cols-[52px_1fr];
+  }
+  .year-hours {
+    @apply relative text-sm text-soft;
+  }
+  .year-hours span {
+    @apply absolute right-2 -translate-y-1/2 whitespace-nowrap;
+  }
+  .year canvas {
+    @apply h-72 w-full;
+    image-rendering: pixelated;
+  }
+  .year-months {
+    @apply col-start-2 mt-1.5 grid grid-cols-12 text-sm text-soft;
+  }
+  .year figcaption {
+    @apply mt-3 flex flex-wrap justify-between gap-3 pl-[52px] text-sm;
+  }
+  .compare-grid {
+    @apply mt-6 mb-6 grid grid-cols-2 items-start gap-10;
+  }
+  .compare-place {
+    @apply mb-3 text-soft;
+  }
+  .compare-place i,
+  .share .key i {
+    @apply mr-1.5 inline-block size-3 rounded-sm align-[-1px];
+  }
+  .share svg {
+    @apply mt-2 w-full;
+  }
+  .share text {
+    @apply fill-soft text-[12px];
+  }
+  .grid-line {
+    stroke: var(--color-line);
+  }
+  .page table {
+    @apply w-full max-w-4xl text-left;
+  }
+  .page th,
+  .page td {
+    @apply border-b border-line py-2.5 pr-4 align-top font-normal;
+  }
+  .page thead th {
+    @apply font-medium;
+  }
+  .page tbody th {
+    @apply text-soft;
+  }
+  .page th small {
+    @apply block text-sm;
+  }
+
+  /* ---- Dialogs ---- */
+  dialog {
+    @apply m-auto max-h-[88dvh] w-[min(620px,calc(100vw-24px))] overflow-y-auto rounded-xl border border-line bg-card p-0 text-ink;
+  }
+  dialog::backdrop {
+    background: rgb(43 42 39 / 0.45);
+  }
+  .dialog-body {
+    @apply px-7 pt-5 pb-7;
+  }
+  .dialog-body > header {
+    @apply mb-1 flex items-center justify-between;
+  }
+  .dialog-body h2 {
+    @apply text-[26px];
+  }
+  .dialog-body section {
+    @apply border-t border-line py-5 first-of-type:border-t-0;
+  }
+  .dialog-body section > header {
+    @apply flex items-center justify-between;
+  }
+  .dialog-body h3 {
+    @apply mb-2 text-[19px];
+  }
+  .rooms li {
+    @apply flex flex-wrap items-center gap-x-3;
+  }
+  .room-open {
+    @apply min-w-0 flex-1 rounded-md py-2 text-left hover:text-amber;
+  }
+  .room-open span,
+  .room-open small {
+    @apply block;
+  }
+  .room-open small {
+    @apply text-sm text-soft;
+  }
+  .confirm {
+    @apply flex items-center gap-1;
+  }
+  .prose p,
+  .prose ul {
+    @apply mb-4;
+  }
+  .prose ul {
+    @apply list-disc pl-5;
+  }
+  .prose a {
+    @apply text-amber underline underline-offset-2;
+  }
+  .failure {
+    @apply mx-auto max-w-prose px-6 py-24;
+  }
+  .failure h1 {
+    @apply mb-2 text-3xl;
+  }
+  .failure p {
+    @apply mb-6;
+  }
+
+  /* ---- Smaller screens ---- */
+  @media (max-width: 1100px) {
+    .season-grid {
+      @apply grid-cols-2;
+    }
+    .studio {
+      grid-template-columns: minmax(0, 1fr) 330px;
+    }
+    .top {
+      @apply gap-4 px-4;
+    }
+    .panel {
+      @apply px-5;
+    }
+  }
+  @media (max-width: 820px) {
+    .top {
+      @apply h-auto flex-wrap gap-x-2 gap-y-0 pt-3;
+    }
+    .top nav {
+      @apply order-last -mx-4 h-12 w-[calc(100%+2rem)] justify-between border-b border-line px-2;
+    }
+    .top nav a {
+      @apply px-2;
+    }
+    .top nav a[aria-current]::after {
+      @apply inset-x-2;
+    }
+    .top nav a[aria-current]::after {
+      @apply bottom-0;
+    }
+    .studio {
+      @apply block h-auto;
+    }
+    .plan {
+      height: clamp(330px, 54dvh, 620px);
+      flex: none;
+    }
+    .stage-bar {
+      @apply static px-2 pt-1;
+    }
+    .plan-tools {
+      @apply justify-between px-3;
+    }
+    .time {
+      @apply h-auto flex-col items-stretch gap-1 px-4;
+    }
+    .time-now {
+      @apply w-auto;
+    }
+    .stage-status {
+      @apply static my-2;
+    }
+    .panel {
+      @apply border-t border-l-0;
+    }
+    .field input,
+    .field select {
+      /* iOS zooms in on fields with smaller text. */
+      @apply h-11 text-[16px];
+    }
+    .page {
+      @apply px-4 pt-5;
+    }
+    .page h1 {
+      @apply text-[28px];
+    }
+    .compare-grid {
+      @apply gap-4;
+    }
+    .year canvas {
+      @apply h-52;
+    }
+    .season-line {
+      @apply grid-cols-[58px_1fr_80px] gap-2.5;
+    }
+  }
+  @media (max-width: 520px) {
+    .room-button {
+      @apply max-w-40;
+    }
+    .season-grid {
+      @apply gap-4;
+    }
+    .season-grid h2 small {
+      @apply block ml-0;
+    }
+    .season-grid .figures > div {
+      @apply block;
+    }
+    .season-grid .figures dd {
+      @apply text-left;
+    }
+    .dialog-body {
+      @apply px-5;
+    }
+  }
+  @media (max-width: 360px) {
+    .fields-3 {
+      @apply grid-cols-2;
+    }
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    transition: none !important;
+  }
+}

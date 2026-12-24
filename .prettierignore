@@ -1,0 +1,11 @@
+node_modules
+dist
+.tools
+.claude
+test-results
+playwright-report
+coverage
+package-lock.json
+THIRD_PARTY_LICENSES.md
+tests/fixtures
+bench/results.json

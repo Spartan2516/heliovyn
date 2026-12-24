@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.tools/
+.claude/
+*.tsbuildinfo
+test-results/
+playwright-report/
+coverage/
+.env*
+.DS_Store
+Thumbs.db
