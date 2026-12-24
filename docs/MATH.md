@@ -118,4 +118,3 @@ The sun is treated as a point, so shadows have hard edges. Clouds, reflected and
 curtains and furniture shadows are not modelled. The results are hours of possible direct sun, not brightness.
 
 $$
-$$
